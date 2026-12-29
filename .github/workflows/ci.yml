@@ -15,3 +15,16 @@ jobs:
         with:
           node-version: 24
       - run: node --test
+
+  build:
+    needs: test          # test pass hoga tabhi
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Build ho raha hai..."
+
+  deploy:
+    needs: build         # build pass hoga tabhi
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deploy ho gaya (abhi sirf demo)"
